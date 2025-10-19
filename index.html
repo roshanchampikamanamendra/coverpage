@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Page Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            #editor-panel {
+                display: none;
+            }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* A4 aspect ratio */
+        .a4-container {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 210 / 297;
+            font-family: 'Times New Roman', Times, serif; /* Cambria-like font */
+            border: 1px solid #000; /* Line border */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col lg:flex-row items-start justify-center p-4 sm:p-8 min-h-screen">
+
+    <!-- Editor Panel -->
+    <div id="editor-panel" class="w-full lg:w-1/3 bg-white p-6 rounded-lg shadow-lg mb-8 lg:mb-0 lg:mr-8">
+        <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">Cover Page Editor</h2>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="exp-no" class="block text-sm font-medium text-gray-700">Experiment No:</label>
+                <input type="text" id="exp-no" value="01" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+            
+            <div>
+                <label for="main-title" class="block text-sm font-medium text-gray-700">Top Right Title:</label>
+                <input type="text" id="main-title" value="ADVANCED PROGRAMMING" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+
+            <div>
+                <label for="course-code" class="block text-sm font-medium text-gray-700">Top Right Course Code:</label>
+                <input type="text" id="course-code" value="EE2124" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+            
+            <div>
+                <label for="course-name" class="block text-sm font-medium text-gray-700">Course Name:</label>
+                <input type="text" id="course-name" value="HNDEE" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+             <div>
+                <label for="date-in" class="block text-sm font-medium text-gray-700">Date of Issue:</label>
+                <input type="date" id="date-in" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="date-sub" class="block text-sm font-medium text-gray-700">Date of Submission:</label>
+                <input type="date" id="date-sub" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+
+            <div>
+                <label for="subtitle" class="block text-sm font-medium text-gray-700">Center Title:</label>
+                <input type="text" id="subtitle" value="LIBRARY MANAGEMENT SYSTEM SRS" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+
+            <div>
+                <label for="instructor" class="block text-sm font-medium text-gray-700">Instructed By:</label>
+                <input type="text" id="instructor" value="MRS. A.V.L. CHANDIMA" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+
+            <div>
+                <label for="group-no" class="block text-sm font-medium text-gray-700">Group No:</label>
+                <input type="text" id="group-no" value="G06" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+
+            <div>
+                <label for="group-members" class="block text-sm font-medium text-gray-700">Group Members (one per line):</label>
+                <textarea id="group-members" rows="6" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">COL/EE/2324/F/051 K.K.O.V.DASANAYAKA
+COL/EE/2324/F/070 M.A.N.MADUSHANKA
+COL/EE/2324/F/077 L.S.D.PEIRIS
+COL/EE/2324/F/225 M.K.K.WEERASINGHE
+COL/EE/2324/F/230 G.R.A.P.BANDARA
+COL/EE/2324/F/232 D.M.M.MIHIRANGA</textarea>
+            </div>
+            
+        </div>
+
+         <button onclick="window.print()" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            Print Cover Page
+        </button>
+
+    </div>
+
+    <!-- Preview -->
+    <div id="print-area" class="w-full lg:w-2/3 flex items-center justify-center">
+        <div class="a4-container bg-white shadow-lg pt-24 px-10 pb-10 flex flex-col relative text-black">
+            
+             <!-- Top right -->
+            <div class="absolute top-24 right-10 text-right">
+                <p class="text-sm">EXPERIMENT NO: <span id="preview-exp-no">01</span></p>
+                <div id="preview-main-title" class="text-xl font-bold leading-tight mt-2">ADVANCED<br>PROGRAMMING</div>
+                <div id="preview-course-code" class="text-lg font-bold mt-1">EE2124</div>
+            </div>
+
+            <!-- Center Content -->
+            <div class="flex-grow flex flex-col justify-center items-center text-center">
+                <div id="preview-subtitle" class="text-3xl md:text-4xl font-bold mt-4 underline">LIBRARY MANAGEMENT SYSTEM SRS</div>
+                
+                <div class="mt-16 text-sm">
+                    <p>INSTRUCTED BY: <span id="preview-instructor">MRS. A.V.L. CHANDIMA</span></p>
+                </div>
+                
+                <div class="mt-16 text-left text-sm self-center">
+                     <p class="whitespace-pre">GROUP            : <span id="preview-group-no">G06</span></p>
+                     <div class="flex">
+                        <p class="whitespace-pre">GROUP MEMBERS: </p>
+                        <div id="preview-group-members" class="ml-2">
+                           <!-- JS will populate this -->
+                        </div>
+                     </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom right -->
+            <div class="absolute bottom-10 right-10 text-sm text-left">
+                <p>COURSE: <span id="preview-course-name">HNDEE</span></p>
+                <p>DATE OF ISSUE: <span id="preview-date-in"></span></p>
+                <p>DATE OF SUBMISSION: <span id="preview-date-sub"></span></p>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Get all input elements
+        const inputs = {
+            expNo: document.getElementById('exp-no'),
+            mainTitle: document.getElementById('main-title'),
+            courseCode: document.getElementById('course-code'),
+            subtitle: document.getElementById('subtitle'),
+            instructor: document.getElementById('instructor'),
+            groupNo: document.getElementById('group-no'),
+            groupMembers: document.getElementById('group-members'),
+            courseName: document.getElementById('course-name'),
+            dateIn: document.getElementById('date-in'),
+            dateSub: document.getElementById('date-sub')
+        };
+
+        // Get all preview elements
+        const previews = {
+            expNo: document.getElementById('preview-exp-no'),
+            mainTitle: document.getElementById('preview-main-title'),
+            courseCode: document.getElementById('preview-course-code'),
+            subtitle: document.getElementById('preview-subtitle'),
+            instructor: document.getElementById('preview-instructor'),
+            groupNo: document.getElementById('preview-group-no'),
+            groupMembers: document.getElementById('preview-group-members'),
+            courseName: document.getElementById('preview-course-name'),
+            dateIn: document.getElementById('preview-date-in'),
+            dateSub: document.getElementById('preview-date-sub')
+        };
+        
+        // Function to update the preview
+        function updatePreview() {
+            previews.expNo.textContent = inputs.expNo.value;
+            previews.mainTitle.innerHTML = inputs.mainTitle.value.replace(/ /g, '<br>');
+            previews.courseCode.textContent = inputs.courseCode.value;
+            previews.subtitle.textContent = inputs.subtitle.value;
+            previews.instructor.textContent = inputs.instructor.value;
+            previews.groupNo.textContent = inputs.groupNo.value;
+            previews.courseName.textContent = inputs.courseName.value;
+            previews.dateIn.textContent = inputs.dateIn.value ? new Date(inputs.dateIn.value.replace(/-/g, '\/')).toLocaleDateString('en-GB') : '';
+            previews.dateSub.textContent = inputs.dateSub.value ? new Date(inputs.dateSub.value.replace(/-/g, '\/')).toLocaleDateString('en-GB') : '';
+
+
+            // Handle group members
+            const members = inputs.groupMembers.value.split('\n').filter(Boolean); // filter(Boolean) removes empty lines
+            previews.groupMembers.innerHTML = members.map(member => `<p>${member}</p>`).join('');
+        }
+        
+        // Set default dates
+        function setDefaultDates() {
+            // Format YYYY-MM-DD for input type="date"
+            inputs.dateIn.value = "2025-10-19";
+            inputs.dateSub.value = "2025-10-26";
+        }
+
+
+        // Add event listeners to all inputs
+        for (const key in inputs) {
+            inputs[key].addEventListener('input', updatePreview);
+        }
+
+        // Initial setup
+        setDefaultDates();
+        updatePreview();
+
+    </script>
+
+</body>
+</html>
+
